@@ -1,0 +1,201 @@
+/* MAIN CONTAINER – similar to .home */
+.places-page {
+  position: relative;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2.2rem 1.5rem 3.5rem;
+  font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  color: #0f172a;
+  overflow: hidden;
+}
+
+/* optional soft blobs, reused from home */
+.places-page::before,
+.places-page::after {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #22c55e, #0ea5e9);
+  opacity: 0.13;
+  filter: blur(10px);
+  z-index: -2;
+}
+
+.places-page::before {
+  top: -70px;
+  right: -60px;
+}
+
+.places-page::after {
+  bottom: -100px;
+  left: -80px;
+}
+
+/* ----------------------------------
+   HERO CARD (like hero-main-card)
+----------------------------------- */
+.places-hero {
+  background: linear-gradient(135deg, #f9fafb, #ecfeff);
+  border-radius: 24px;
+  padding: 1.9rem 1.9rem 1.7rem;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+  position: relative;
+  overflow: hidden;
+  margin-top: 0.8rem;
+  margin-bottom: 2.3rem;
+}
+
+/* subtle radial highlight inside hero */
+.places-hero::before {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle at 0% 0%, #22c55e 0%, transparent 55%);
+  opacity: 0.35;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+/* make text stay above gradient */
+.places-hero h1,
+.places-hero p {
+  position: relative;
+  z-index: 1;
+}
+
+.places-hero h1 {
+  font-size: 2.1rem;
+  margin: 0 0 0.6rem;
+}
+
+.places-hero h1 span {
+  background: linear-gradient(120deg, #0ea5e9, #22c55e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.places-hero p {
+  color: #4b5563;
+  font-size: 0.96rem;
+  line-height: 1.7;
+}
+
+/* If you want green word “Places”, wrap it in <span> in JSX:
+   <h1>Explore Nearby <span>Places</span></h1>
+*/
+
+/* ----------------------------------
+   PLACES GRID – similar to .card-grid
+----------------------------------- */
+.places-grid {
+  margin-top: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.2rem;
+}
+
+/* CARD STYLE – copied from home place-card */
+.place-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 18px;
+  padding: 1rem 1.1rem 0.9rem;
+  box-shadow: 0 15px 38px rgba(15, 23, 42, 0.14);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* if you show images */
+.place-card img {
+  width: 100%;
+  height: 155px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 0.5rem;
+}
+
+.place-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+}
+
+/* small tag on top-right (optional) */
+.place-tag {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.8rem;
+  font-size: 0.7rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  color: #e5e7eb;
+}
+
+.place-card h3 {
+  margin: 0.2rem 0 0.35rem;
+  font-size: 1.05rem;
+}
+
+.place-card p {
+  font-size: 0.9rem;
+  color: #4b5563;
+  margin-bottom: 0.6rem;
+}
+
+/* location line at bottom */
+.place-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: #6b7280;
+}
+
+.place-location svg {
+  font-size: 0.9rem;
+}
+
+/* small green pill if you want to show category/distance */
+.place-pill {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 0.22rem 0.7rem;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #047857;
+}
+
+/* ----------------------------------
+   EMPTY STATE (when no places)
+----------------------------------- */
+.empty-text {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #15803d;
+  font-weight: 500;
+  background: #ecfdf5;
+  border-radius: 14px;
+  padding: 0.9rem 1.2rem;
+  font-size: 0.9rem;
+}
+
+/* ----------------------------------
+   RESPONSIVE
+----------------------------------- */
+@media (max-width: 900px) {
+  .places-page {
+    padding-top: 1.8rem;
+  }
+
+  .places-hero {
+    padding: 1.5rem 1.3rem 1.4rem;
+  }
+
+  .places-hero h1 {
+    font-size: 1.7rem;
+  }
+}
